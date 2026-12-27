@@ -1,6 +1,6 @@
 # Community roadmap
 
-This project is moving forward as a source-available Apache-2.0 community development preview. No proprietary activation or mandatory account service is planned.
+This project is moving forward as a open-source Apache-2.0 community development preview. No proprietary activation or mandatory account service is planned.
 
 ## Priorities
 

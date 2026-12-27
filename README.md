@@ -62,7 +62,7 @@ python -m tools.dev.acquisition_smoke
 python -m release_tools.build --output "$(mktemp -d)/release.zip"
 ```
 
-Prior development validation recorded 1,027 passing tests on Fedora 44 and Ubuntu, Debian and Arch containers, with a subsequent owner-reported Fedora 45 / Python 3.15.2 result. Those results predate this community repository. The first public CI run is configured to execute on the visibility change if GitHub Actions is enabled. No fresh test result for the community revision is claimed until that run completes.
+Prior development validation recorded 1,027 passing tests on Fedora 44 and Ubuntu, Debian and Arch containers, with a subsequent owner-reported Fedora 45 / Python 3.15.2 result. Those results predate this community repository. The first public CI run is configured to execute on the visibility change if GitHub Actions is enabled. Focused packaging tests on the exact new builder blob passed in an isolated synthetic repository; a fresh full application regression result is still pending.
 
 The ZIP builder creates an unsigned source archive from committed files, not an RPM, DEB, authenticated package or standalone binary. Do not distribute dependency bundles without reviewing applicable obligations.
 
