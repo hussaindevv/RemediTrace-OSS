@@ -1,16 +1,46 @@
-# Third-party licensing and provenance
+![RemediTrace • field guide](../docs/media/field-guide.svg)
 
-This repository is an application-source distribution. Runtime dependencies are obtained separately from their upstream distribution channels; dependency wheels and native libraries are not vendored here.
+[Home](../README.md) · [Documentation](../docs/README.md) · [Quick start](../docs/START_HERE.md) · [FAQ](../docs/FAQ.md)
 
-The pinned requirements include PySide6-Essentials/shiboken6 6.12.0 (intended LGPLv3 route where applicable), ReportLab, cryptography, Pillow, cffi, charset-normalizer and pycparser. See the exact [runtime pins](../release_tools/requirements-linux.txt), [collected license materials](../release_tools/THIRD-PARTY-NOTICES.txt) and [historical dependency inventory](dependency-inventory.json). The inventory distinguishes older observed versions from the later release pins.
+# Third-party licensing & provenance
 
-Users retain applicable LGPL library modification, replacement and reverse-engineering rights for debugging modifications. Consult the upstream terms:
+**Know which terms apply before redistributing the project.**
 
-- https://doc.qt.io/qtforpython-6/licenses.html
-- https://www.qt.io/development/open-source-lgpl-obligations
-- https://doc.qt.io/qt-6/licensing.html
-- https://download.qt.io/official_releases/QtForPython/pyside6/
+## Three distinct categories
 
-Original-code Apache-2.0 licensing does not relicense dependencies or grant trademark rights. The project owner reports sole human development, AI assistance and AI-generated branding. There has been no independent determination of rights or a complete source-provenance review. The original PNG retains its AI-generation content credentials.
+| Material | License / treatment |
+| :--- | :--- |
+| Original project code | [Apache 2.0](../LICENSE), subject to underlying rights. |
+| Third-party dependencies | Their upstream licenses; installed separately, not vendored as wheels/native libraries. |
+| Branding | No trademark grant; rights and provenance review remains limited. |
 
-Do not distribute bundled libraries, wheels, native binaries or modified dependency packages until the applicable copyright notices, corresponding-source, replacement and component-specific obligations have been verified. The available materials are preliminary and do not constitute a complete SBOM or legal clearance.
+Pinned requirements include PySide6-Essentials and shiboken6 6.12.0 (intended LGPLv3 route where applicable), ReportLab, cryptography, Pillow, cffi, charset-normalizer and pycparser.
+
+Read the [runtime pins](../release_tools/requirements-linux.txt), [collected license materials](../release_tools/THIRD-PARTY-NOTICES.txt) and [historical dependency inventory](dependency-inventory.json). The inventory distinguishes earlier observed versions from later runtime pins.
+
+## Qt licensing
+
+Users retain applicable LGPL modification, replacement and reverse-engineering rights for debugging modifications.
+
+<details>
+<summary>Upstream licensing and source references</summary>
+
+- [Qt for Python licenses](https://doc.qt.io/qtforpython-6/licenses.html)
+- [Qt LGPL obligations](https://www.qt.io/development/open-source-lgpl-obligations)
+- [Qt licensing](https://doc.qt.io/qt-6/licensing.html)
+- [Qt for Python source archives](https://download.qt.io/official_releases/QtForPython/pyside6/)
+
+</details>
+
+## Asset provenance
+
+The owner reports sole human development, AI-assisted implementation/documentation and AI-generated branding. The original PNG retains its generation content credentials. Independent rights, trademark and complete source-provenance review remain outstanding.
+
+> [!IMPORTANT]
+> Do not distribute bundled libraries, wheels, native binaries or modified dependency packages until applicable copyright notices, corresponding source, replacement rights and component-specific obligations are verified. The inventory is preliminary, not a complete SBOM or legal clearance.
+
+The verbatim legal texts and machine-readable inventory are kept separate from this explanatory guide.
+
+---
+
+[Back to documentation](../docs/README.md) · [Report a vulnerability safely](../SECURITY.md)

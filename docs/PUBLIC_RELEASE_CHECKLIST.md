@@ -1,22 +1,42 @@
-# Community source publication checklist
+![RemediTrace • field guide](../docs/media/field-guide.svg)
 
-27 December 2026 — owner selected Apache-2.0 for original code, subject to third-party terms.
+[Home](../README.md) · [Documentation](../docs/README.md) · [Quick start](../docs/START_HERE.md) · [FAQ](../docs/FAQ.md)
 
-- [x] Separate private staging repository; no original commercial Git history imported.
-- [x] License, notice, security policy and contribution guide.
-- [x] Imported 192 selected files; their original Git blob hashes and file modes matched before community edits.
-- [x] Limited credential-pattern screening; two private-key-header matches are a format constant and test assertion. Existing synthetic privacy sentinel reviewed. Four example JSON files checked as fictional. PNG metadata inspected; original logo retains content credentials.
-- [x] Public installation, compatibility, limitations, roadmap and developer documentation.
-- [x] Third-party notices retained; license/notice archive inclusion and regression test added.
-- [ ] Comprehensive source/provenance and dependency-obligation review; preliminary licensing inventory only.
-- [x] Focused license/notice packaging validation in an isolated fixture.
-- [ ] Fresh community-revision regression, GUI/CLI and full-repository archive validation. Workflow configured to run on public visibility if Actions is enabled.
-- [ ] Owner changes visibility after reviewing these limitations; publication is a development preview, not a certified or signed release.
+# Publication checklist
 
-The original commercial repository, internal plans, acquisition correspondence and buyer documentation are not part of this repository. No complete security audit or legal clearance is claimed. No bundled dependency distribution is authorized by this checklist.
+**Track verified preparation separately from pending release validation.**
 
-## Validation record
+27 December 2026 · Apache-2.0 selected for original code, subject to third-party terms.
 
-Focused packaging validation, 27 December 2026: the exact remote builder blob `a285298c2e96f2ccc808d3f3a3cc7dee6af182eb` was executed in an isolated synthetic Git fixture. Committed LICENSE and NOTICE inclusion, manifest hashes, exclusion of uncommitted license changes and private fixture data, ZIP integrity and byte-for-byte reproducibility passed. This was not a build of the complete repository or an application regression run.
+## Repository preparation
 
-GitHub recognizes the validation workflow as active (workflow ID 469906010). No private hosted runner was requested; the public event is configured to run validation after visibility changes.
+- [x] Separate staging repository; no original commercial Git history imported.
+- [x] License, notice, contribution and security policies.
+- [x] Imported 192 selected files; Git blob hashes and modes matched before community edits.
+- [x] Limited credential-pattern screening. Two key-header matches were a format constant and test assertion; synthetic privacy sentinel reviewed.
+- [x] Four fictional JSON examples reviewed; PNG metadata inspected; original logo retains content credentials.
+- [x] Installation, compatibility, limitations, roadmap and developer guides.
+- [x] Third-party notices retained; license/notice archive code and regression test added.
+- [x] Documentation navigation, diagrams and original local visual assets added.
+
+## Validation still needed
+
+- [ ] Comprehensive source/provenance and dependency-obligation review.
+- [ ] Rerun focused packaging test and retain reproducible results.
+- [ ] Fresh community-revision regressions, GUI/CLI and full archive validation.
+- [ ] Owner changes visibility after reviewing limitations; publication is a development preview, not certification.
+
+### Validation record
+
+The earlier focused packaging pass recorded against builder blob `a285298c2e96f2ccc808d3f3a3cc7dee6af182eb` is not supported by reproducible execution evidence in this documentation review; the item is therefore marked pending. No fresh application tests are claimed.
+
+GitHub recognized the validation workflow as active (ID 469906010). The public event is configured for validation after visibility changes; no private runner was requested in the prior preparation.
+
+> [!CAUTION]
+> A clean repository inventory and initial pattern screening do not amount to a full security audit or legal clearance. No bundled dependency distribution is authorized by this checklist.
+
+Internal acquisition documents, buyer correspondence and original commercial history are excluded from this repository.
+
+---
+
+[Back to documentation](../docs/README.md) · [Report a vulnerability safely](../SECURITY.md)

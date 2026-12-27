@@ -6,18 +6,30 @@ labels: ''
 assignees: ''
 ---
 
-## What happened?
+> **Privacy first:** use fictional inputs and sanitized errors. Do not include credentials, private keys, hostnames or real assessments. Suspected vulnerabilities belong in the private reporting route described in [SECURITY.md](https://github.com/hussaindevv/RemediTrace-OSS/blob/main/SECURITY.md).
 
-## Expected behavior
+## 1 · What happened?
 
-## Steps to reproduce with fictional data
+## 2 · What did you expect?
 
-## Environment
-- Distribution and version:
-- Python version:
-- Desktop / session:
-- RemediTrace revision:
+## 3 · Reproduction using fictional data
 
-## Sanitized error details
+1.
+2.
+3.
 
-Do not include real assessments, credentials, private keys, hostnames, or client information. For suspected vulnerabilities, follow SECURITY.md instead.
+## 4 · Environment
+
+| Item | Value |
+| --- | --- |
+| Distribution and version | |
+| Python version | |
+| Desktop / session | |
+| RemediTrace revision | |
+
+## 5 · Sanitized error details
+
+## Checklist
+
+- [ ] Removed sensitive or real host data.
+- [ ] Included reproducible steps and revision.

@@ -1,13 +1,41 @@
+![RemediTrace • field guide](../docs/media/field-guide.svg)
+
+[Home](../README.md) · [Documentation](../docs/README.md) · [Quick start](../docs/START_HERE.md) · [FAQ](../docs/FAQ.md)
+
 # Known limitations
 
-RemediTrace v0.2-dev is a development preview. It is neither a comprehensive security scanner nor an independent compliance or remediation certification.
+**The boundaries are as important as the features.**
 
-- Six narrow Linux checks; missing commands, insufficient permissions and unsupported configurations can produce unknown results. Do not interpret absence of evidence as evidence of absence.
-- Broader scanner review remains open for firewalld, SSH, LUKS and typed observation interpretation. Per-command bounds exist; hard end-to-end resource guarantees are not established.
-- Local hashes and proof ZIPs are consistency checks. Signed evidence does not prove physical identity, freshness, accuracy or remediation; key rotation, revocation and unattended collection remain future work.
-- Local assessment and sidecar recovery, history scaling, report redaction and handling of imported rich text require continuing review. Review all output before sharing. Hard-link-based publication may not work on all removable filesystems.
-- The GUI still needs accessibility, responsiveness and broader desktop testing. Fedora is the development focus. Container tests do not validate native desktop or scanner behavior across distributions.
-- The source archive is unsigned. Native packages, authenticated software releases and update mechanisms are not yet delivered.
-- No external pilot, certification, support SLA or complete legal review is claimed.
+> [!IMPORTANT]
+> RemediTrace v0.2-dev is a development preview. No comprehensive security assessment, independent remediation certification or compliance verdict is offered.
 
-Report reproducible issues with synthetic inputs. Use the private reporting route for suspected vulnerabilities.
+| Area | Current boundary |
+| :--- | :--- |
+| Scanner coverage | Six narrow Linux checks only. Missing tools and permissions can cause UNKNOWN. |
+| Scanner correctness | Firewalld, SSH, LUKS and typed interpretation need continued review; hard resource guarantees are not established. |
+| Evidence | Hashes and proof ZIPs establish consistency, not authenticity. Signatures do not establish physical identity, freshness, accuracy or remediation. |
+| Key lifecycle | Rotation, revocation and unattended collection are future work. |
+| Storage and privacy | Sidecar recovery, history scaling, redaction and imported rich text need review. Inspect all exports. |
+| Filesystems | Hard-link publication may not work on removable filesystems; stage locally. |
+| Desktop | Accessibility, responsiveness and broader desktop tests remain open. |
+| Platform support | Fedora is the focus; container tests do not establish native support elsewhere. |
+| Distribution | Unsigned source archive; no native packages or authenticated updates yet. |
+| Assurance | No external pilot, production certification, support SLA or complete legal clearance. |
+
+## Before relying on a result
+
+```mermaid
+flowchart TD
+  A["Read the individual finding"] --> B{"Observation established?"}
+  B -->|No| C["Treat as unknown and investigate"]
+  B -->|Yes| D["Interpret only the recorded condition"]
+  D --> E["Review evidence and scope"]
+  C --> E
+  E --> F["Make no blanket security claim"]
+```
+
+Report reproducible issues using synthetic inputs. For suspected vulnerabilities use the [security policy](../SECURITY.md).
+
+---
+
+[Back to documentation](../docs/README.md) · [Report a vulnerability safely](../SECURITY.md)

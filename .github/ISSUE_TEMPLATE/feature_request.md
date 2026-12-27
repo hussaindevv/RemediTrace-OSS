@@ -6,12 +6,12 @@ labels: ''
 assignees: ''
 ---
 
-## Problem or use case
+## 1 · What problem are you solving?
 
-## Proposed improvement
+## 2 · What would improve your workflow?
 
-## Alternatives considered
+## 3 · Alternatives considered
 
-## Compatibility, privacy or security implications
+## 4 · Privacy, security or compatibility impact
 
-Use fictional examples and omit sensitive information.
+Use fictional examples. Omit sensitive information. Prefer a narrow, maintainable improvement.

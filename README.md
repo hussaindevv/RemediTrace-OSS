@@ -1,23 +1,52 @@
+<p align="center">
+  <img src="docs/media/hero.svg" alt="RemediTrace — Proof Edition. Offline-first, read-only Linux security evidence. Community development preview." width="100%">
+</p>
+
+<p align="center">
+  <a href="docs/START_HERE.md"><strong>Get started</strong></a> ·
+  <a href="docs/README.md">Documentation</a> ·
+  <a href="docs/FAQ.md">FAQ</a> ·
+  <a href="docs/ROADMAP.md">Roadmap</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a> ·
+  <a href="LICENSE">Apache 2.0</a>
+</p>
+
 # RemediTrace — Proof Edition
 
-![RemediTrace icon](assets/remeditrace-icon-128.png)
+**See what changed. Keep the evidence. Verify what you can.**
 
-**Evidence, not assumptions.**
+RemediTrace is an offline-first Linux security evidence workbench. It helps you collect a small set of read-only observations, compare before and after snapshots, and produce local reports for review.
 
-Offline-first, read-only Linux security evidence and remediation verification workbench. A community development preview (v0.2-dev), licensed under Apache-2.0 for original project code. Not a certified production scanner or compliance platform.
+> [!IMPORTANT]
+> This is v0.2-dev, a community development preview — not a certified security scanner, automatic remediation tool, or comprehensive compliance platform.
 
-## What it does
+## 01 · How it works
 
-- Collects six narrow Linux observations: firewalld service and zones, LUKS presence, SSH service and selected configuration, and SELinux enforcement.
-- Saves local JSON assessments and SHA-256 sidecars; compares before/after observations.
-- Exports PDF assessment and comparison reports and local proof ZIPs.
-- Provides typed observations, saved policies, live and historical evaluation, and an independent offline collector.
-- Supports Ed25519 signed evidence, encrypted PKCS#8 collector identities and explicitly enrolled public keys.
-- Offers a PySide6 desktop interface and CLI.
+![Animated workflow: Scan → Save → Compare → Verify → Share](docs/media/evidence-flow.gif)
 
-## Get started on Linux
+| Step | What happens |
+| :--- | :--- |
+| **01 / Scan** | Observe supported Linux security settings without changing them. |
+| **02 / Save** | Keep JSON evidence and SHA-256 fingerprints locally. |
+| **03 / Compare** | See differences between before and after snapshots. |
+| **04 / Verify** | Inspect integrity, proof ZIP consistency or separately signed evidence. |
+| **05 / Share** | Review and export authorized PDF reports or evidence packages. |
 
-Install Python 3, Git, pip/venv support and the native Qt runtime libraries appropriate for your distribution. Fedora KDE is the main development environment. Run as a normal user, not root.
+Sharing is manual. No deliberate evidence upload is required for local workflows.
+
+## 02 · What is inside
+
+| Capability | Scope |
+| :--- | :--- |
+| Linux observations | Six checks covering firewalld service and zones, LUKS presence, SSH service and selected configuration, SELinux enforcement. |
+| Evidence and reporting | Local JSON history, SHA-256 sidecars, before/after comparisons, PDF and proof ZIPs. |
+| Policy evaluation | Typed observations, saved policies, live and historical evaluation. |
+| Signed collection | Offline collector, Ed25519 signatures, encrypted PKCS#8 identities, explicit public-key enrollment. |
+| Interfaces | PySide6 desktop and Python CLI. |
+
+## 03 · Start on Linux
+
+Fedora KDE is the main development environment. Install Git, Python 3 with pip/venv support, and the native Qt runtime libraries appropriate for your distribution. Run as a normal user.
 
 ```sh
 git clone https://github.com/hussaindevv/RemediTrace-OSS.git
@@ -28,9 +57,12 @@ python -m pip install -r release_tools/requirements-linux.txt
 python -m security_evidence_reporter.gui
 ```
 
-Dependency installation normally needs internet; local scans and signed evidence review do not. Only assess systems you are authorized to assess.
+Dependency installation normally requires internet. Local scanning and signed evidence review do not. Only assess systems you are authorized to assess.
 
-### CLI and fictional examples
+**New to the project?** Follow the [step-by-step starter guide](docs/START_HERE.md), including a fictional example.
+
+<details>
+<summary>Expand CLI examples</summary>
 
 ```sh
 python -m security_evidence_reporter --help
@@ -43,43 +75,50 @@ python -m security_evidence_reporter.collector_trust --help
 python -m security_evidence_reporter.collector_policy_cli --help
 ```
 
-Use a new PDF destination each time. Examples are fictional and lack sidecars; verification may report unverified legacy evidence. For strict integrity verification add `--strict`.
+Use a new PDF output path each time. Example JSON is fictional and lacks sidecars; verification may report unverified legacy evidence. Add `--strict` for strict integrity verification.
 
-## Evidence and privacy
+</details>
 
-New local evidence is stored under the absolute `$XDG_DATA_HOME/remeditrace` or `~/.local/share/remeditrace`. Legacy migration is explicit and copy-only. No deliberate evidence upload is required for the local workflows. Review reports before sharing; never publish real client evidence, host inventories, keys or passphrases.
+## 04 · Understand the trust boundary
 
-SHA-256 sidecars and proof ZIPs demonstrate local consistency, not authenticity. A valid signature authenticates supplied bytes relative to an independently enrolled key; it does not establish physical device identity, observation accuracy, freshness or remediation. Unknown observations are not proof that a control passes.
+| Evidence mechanism | What it establishes | What it does not establish |
+| :--- | :--- | :--- |
+| SHA-256 sidecar | Local byte consistency against a recorded hash | Who created the evidence |
+| Proof ZIP | Package consistency | Real-world remediation or authenticity |
+| Collector signature | Supplied bytes verified relative to an independently enrolled key | Physical device identity, accuracy, freshness or remediation |
 
-## Development and validation
+> [!CAUTION]
+> Unknown observations are not a security pass. Review exports before sharing. Keep private keys, passphrases, host inventories and real client evidence out of GitHub.
 
-```sh
-export QT_QPA_PLATFORM=offscreen
-python -m pip check
-python -m compileall -q security_evidence_reporter tests release_tools tools
-python -m unittest discover -s tests -v
-python -m tools.dev.acquisition_smoke
-python -m release_tools.build --output "$(mktemp -d)/release.zip"
-```
+New local data uses an absolute `$XDG_DATA_HOME/remeditrace` or `~/.local/share/remeditrace`. Legacy migration is explicit and copy-only. See [storage](docs/STORAGE.md).
 
-Prior development validation recorded 1,027 passing tests on Fedora 44 and Ubuntu, Debian and Arch containers, with a subsequent owner-reported Fedora 45 / Python 3.15.2 result. Those results predate this community repository. The first public CI run is configured to execute on the visibility change if GitHub Actions is enabled. Focused packaging tests on the exact new builder blob passed in an isolated synthetic repository; a fresh full application regression result is still pending.
+## 05 · Find your guide
 
-The ZIP builder creates an unsigned source archive from committed files, not an RPM, DEB, authenticated package or standalone binary. Do not distribute dependency bundles without reviewing applicable obligations.
+| I want to… | Read |
+| :--- | :--- |
+| Install and try a safe demo | [Start here](docs/START_HERE.md) |
+| Understand evidence and common questions | [FAQ](docs/FAQ.md) |
+| Check my Linux distribution | [Linux compatibility](docs/LINUX_COMPATIBILITY.md) |
+| Locate or migrate evidence | [Storage and migration](docs/STORAGE.md) |
+| Learn the architecture and signed collector | [Developer guide](docs/HANDOVER.md) |
+| See current boundaries | [Known limitations](docs/KNOWN_LIMITATIONS.md) |
+| Run tests or contribute | [Quality gates](docs/QUALITY.md) · [Contributing](CONTRIBUTING.md) |
+| Follow development | [Roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.md) |
+| Understand distribution rights | [Third-party licensing](docs/THIRD_PARTY.md) |
+| Check release evidence | [Publication checklist](docs/PUBLIC_RELEASE_CHECKLIST.md) |
 
-## Documentation
+## 06 · Validation status
 
-- [Known limitations](docs/KNOWN_LIMITATIONS.md)
-- [Linux compatibility](docs/LINUX_COMPATIBILITY.md)
-- [Storage and migration](docs/STORAGE.md)
-- [Developer and signed collector guide](docs/HANDOVER.md)
-- [Quality gates](docs/QUALITY.md)
-- [Community roadmap](docs/ROADMAP.md)
-- [Third-party licensing](docs/THIRD_PARTY.md)
-- [Changelog](CHANGELOG.md)
-- [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md)
+Historical development results recorded 1,027 passing regressions on Fedora 44 and Ubuntu, Debian and Arch containers. A later owner-run Fedora 45 / Python 3.15.2 check was also reported. These results predate this repository; they are not a fresh community CI pass.
 
-## License
+The community workflow is configured for public visibility, main pushes and pull requests, subject to Actions settings. Fresh community regression, GUI/CLI and archive validation remain pending. See [quality gates](docs/QUALITY.md) and [Actions](https://github.com/hussaindevv/RemediTrace-OSS/actions).
 
-Original project code is offered under [Apache License 2.0](LICENSE), subject to third-party terms. See [NOTICE](NOTICE) and [third-party materials](release_tools/THIRD-PARTY-NOTICES.txt). Third-party libraries are installed separately. Branding is not a grant of trademark rights.
+## 07 · License and participation
 
-Maintained by the RemediTrace project.
+Original project code is offered under [Apache License 2.0](LICENSE), subject to third-party terms. See [NOTICE](NOTICE) and the [collected third-party license materials](release_tools/THIRD-PARTY-NOTICES.txt). Dependencies are obtained separately; branding is not a trademark grant. The source ZIP is unsigned, not a native package or standalone binary.
+
+Want to help? Read [Contributing](CONTRIBUTING.md). For suspected vulnerabilities use the [security policy](SECURITY.md), not a public report with sensitive details.
+
+---
+
+<p align="center"><strong>RemediTrace</strong> · Local evidence. Clear limits. Open development.</p>

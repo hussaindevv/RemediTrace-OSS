@@ -1,55 +1,46 @@
-# RemediTrace Portable Linux Compatibility Kit
+![RemediTrace • field guide](../../docs/media/field-guide.svg)
 
-This standalone probe checks command visibility only.
+[Home](../../README.md) · [Documentation](../../docs/README.md) · [Quick start](../../docs/START_HERE.md) · [FAQ](../../docs/FAQ.md)
 
-Requirements:
-- Linux
-- Python 3.10 or newer
-- Permission from the device owner
+# Portable compatibility kit
 
-It requires no PySide6, pip packages, or administrator privileges.
+**Check which commands are visible — without running a security assessment.**
 
-## Usage
+## Requirements
 
-Extract the ZIP and open a terminal inside the kit directory.
+Linux, Python 3.10 or newer and permission from the device owner. No Qt, pip packages or administrator privileges required.
 
-Run the probe:
+## Run the probe
 
-    python3 portable_probe.py
+Extract the kit ZIP or navigate to this folder in a checkout.
 
-Display JSON:
+```sh
+python3 portable_probe.py
+python3 portable_probe.py --json
+```
 
-    python3 portable_probe.py --json
+To save a private JSON output:
 
-Optionally save a private JSON report:
+```sh
+umask 077
+python3 portable_probe.py --json > compatibility-report.json
+```
 
-    umask 077
-    python3 portable_probe.py --json > compatibility-report.json
+Review the report before sharing.
 
-Review reports before sharing them.
-
-## Information collected
-
-- Distribution ID and family hint
-- Six registered check identifiers
-- Visibility of command names in PATH
-
-The probe does not deliberately include usernames, hostnames,
-IP addresses, machine IDs, or absolute executable paths.
+| Collected | Not deliberately collected |
+| :--- | :--- |
+| Distribution ID and family hint | Usernames or hostnames |
+| Six registered check identifiers | IP addresses or machine IDs |
+| Command-name visibility in PATH | Absolute executable paths |
 
 Command visibility may still reveal configuration information.
 
-## Limitations
+> [!IMPORTANT]
+> This is a visibility probe, not a security or compatibility certification. No external commands run, no system settings change, no network request is made and no report is automatically saved or uploaded.
 
-- No security assessment is performed.
-- No external commands are executed.
-- No system security settings are modified.
-- No network requests are made.
-- No report is automatically saved or uploaded.
-- JSON structure does not prove report authenticity.
-- Command visibility does not establish Linux compatibility.
+JSON structure and the kit checksum do not authenticate the sender. Native Linux validation remains necessary. See [compatibility matrix](../../docs/LINUX_COMPATIBILITY.md).
 
-The included SHA-256 checksum detects accidental changes.
-It does not authenticate the sender.
+---
 
-Actual Ubuntu, Debian, and Arch testing is still required.
+[Back to documentation](../../docs/README.md) · [Report a vulnerability safely](../../SECURITY.md)
