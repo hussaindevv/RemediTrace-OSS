@@ -46,6 +46,11 @@ def source_files(project_root: Path) -> dict[str, Path]:
         if not (root / source).is_file():
             raise FileNotFoundError(f"Missing release asset: {source}")
         files[destination] = root / source
+    # Include the project license and notices in source archives when present.
+    for name in ("LICENSE", "NOTICE"):
+        path = root / name
+        if path.exists() or path.is_symlink():
+            files[name] = path
     # New RemediTrace icons are optional for legacy fixture compatibility,
     # and included in real releases whenever present.
     for icon_name in ("remeditrace-icon.png", "remeditrace-icon-128.png",
@@ -78,6 +83,7 @@ def committed_sources(root):
     optional = {f"assets/{name}": f"assets/{name}" for name in (
         "remeditrace-icon.png", "remeditrace-icon-128.png",
         "remeditrace-icon-64.png", "remeditrace-mark.png")}
+    optional.update({name: name for name in ("LICENSE", "NOTICE")})
     found = set()
     result = {}
     for entry in entries.split(b"\0"):

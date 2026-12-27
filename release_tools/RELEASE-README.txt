@@ -86,3 +86,7 @@ See THIRD-PARTY-NOTICES.txt for collected licensing materials.
 Complete applicable license texts, copyright notices
 and source availability requirements must be verified
 before external distribution.
+
+PROJECT LICENSE
+Original RemediTrace code is licensed under Apache-2.0; see LICENSE and NOTICE.
+Third-party dependencies retain their own terms. This archive is unsigned.

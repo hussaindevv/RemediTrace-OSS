@@ -187,6 +187,19 @@ class LinuxPackagingTests(unittest.TestCase):
             manifest = json.loads(archive.read(f"{ARCHIVE_TOP}/release-manifest.json"))
             self.assertEqual(len(manifest["source_commit"]), 40)
 
+    def test_committed_project_license_and_notice_are_packaged(self):
+        for name in ("LICENSE", "NOTICE"):
+            (self.root / name).write_text(f"fixture {name}\n")
+        subprocess.run(["git", "-C", str(self.root), "add", "--", "LICENSE", "NOTICE"], check=True)
+        subprocess.run(["git", "-C", str(self.root), "-c", "user.name=Test Fixture",
+                        "-c", "user.email=fixture@example.invalid", "commit", "-qm", "license fixture"], check=True)
+        self.assertIn("LICENSE", source_files(self.root))
+        self.assertIn("NOTICE", source_files(self.root))
+        path, _ = build_release(self.root, Path(self.temporary.name) / "licensed.zip")
+        with zipfile.ZipFile(path) as archive:
+            for name in ("LICENSE", "NOTICE"):
+                self.assertEqual(archive.read(f"{ARCHIVE_TOP}/{name}"), f"fixture {name}\n".encode())
+
     def test_15_installer_is_in_release(self):
         path, _ = build_release(self.root, Path(self.temporary.name) / "test.zip")
         with zipfile.ZipFile(path) as archive:

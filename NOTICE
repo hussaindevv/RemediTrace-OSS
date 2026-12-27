@@ -1,0 +1,12 @@
+RemediTrace — Proof Edition
+Copyright 2026 RemediTrace contributors, to the extent of their rights.
+
+Original project code is licensed under the Apache License, Version 2.0.
+Development and documentation were AI-assisted. The project owner reports
+sole human development and AI-generated branding. This does not constitute
+a determination of copyright subsistence, trademark clearance or legal title.
+The project license does not supersede third-party terms or grant trademark rights.
+
+The application uses separately installed PySide6-Essentials, shiboken6,
+ReportLab, cryptography and transitive dependencies. See
+release_tools/THIRD-PARTY-NOTICES.txt and docs/THIRD_PARTY.md.
