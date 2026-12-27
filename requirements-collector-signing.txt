@@ -1,0 +1,2 @@
+# Direct dependency for collector signing prototype
+cryptography==50.0.2

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "assessment_id": "demo-before",
+  "created_at": "2026-11-04T09:00:00+00:00",
+  "system": {
+    "os": "Linux",
+    "release": "demo",
+    "architecture": "x86_64",
+    "hostname": "demo-computer"
+  },
+  "findings": [
+    {
+      "check_id": "linux.firewalld.service",
+      "title": "firewalld service state",
+      "status": "hacked",
+      "summary": "firewalld service inactive",
+      "evidence": {
+        "state": "inactive"
+      },
+      "recommendation": "Review firewall configuration."
+    }
+  ]
+}

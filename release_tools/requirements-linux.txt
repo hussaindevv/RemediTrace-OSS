@@ -1,0 +1,14 @@
+# RemediTrace Linux release candidate dependencies.
+# Versions validated in Ubuntu, Debian and Arch containers.
+
+# Direct dependencies
+PySide6-Essentials==6.12.0
+reportlab==5.1.3
+cryptography==50.0.2
+
+# Transitive runtime dependencies
+shiboken6==6.12.0
+cffi==2.1.1
+charset-normalizer==3.5.3
+pillow==13.0.0
+pycparser==3.12

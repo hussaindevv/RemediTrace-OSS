@@ -1,0 +1,59 @@
+# RemediTrace development environment / cache
+.venv/
+venv/
+.env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+
+# Private local security assessments, exports, reports and proof packages
+# IMPORTANT: These should never be committed to a public repository.
+assessments/
+reports/
+proof_bundles/
+proof-bundles/
+evidence/
+verification_exports/
+verification-exports/
+
+# Build outputs and local delivery artifacts
+dist/
+build/
+*.egg-info/
+/*.zip
+/*.pdf
+
+# Secrets and credential material (public test fixtures need explicit review)
+.env
+.env.*
+!.env.example
+secrets/
+private_keys/
+keys/private/
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+
+# Local history, backups, logs and editor transient files
+.remeditrace-backups/
+*.bak
+*.backup
+*_backup.py
+*_before_*.py
+*.log
+*~
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

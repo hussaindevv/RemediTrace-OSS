@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "assessment_id": "demo-after",
+  "created_at": "2026-11-04T10:00:00+00:00",
+  "system": {
+    "os": "Linux",
+    "release": "demo",
+    "architecture": "x86_64",
+    "hostname": "different-computer"
+  },
+  "findings": [
+    {
+      "check_id": "linux.firewalld.service",
+      "title": "firewalld service state",
+      "status": "pass",
+      "summary": "firewalld service active",
+      "evidence": {
+        "state": "active"
+      },
+      "recommendation": "Review firewall configuration."
+    }
+  ]
+}
